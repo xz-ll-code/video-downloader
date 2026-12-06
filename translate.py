@@ -1,4 +1,6 @@
 import os
+os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+import os
 import re
 import time
 import glob
@@ -141,7 +143,7 @@ def translate_existing_srt():
 
     # 4. 选择模型并加载
     model_map = {
-        'ja': 'Helsinki-NLP/opus-mt-ja-zh',
+        'ja': 'shun89/opus-mt-ja-zh',  # 替换为这个社区维护的仓库
         'en': 'Helsinki-NLP/opus-mt-en-zh',
     }
     model_name = model_map.get(source_lang)
