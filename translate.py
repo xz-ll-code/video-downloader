@@ -1,11 +1,19 @@
 import os
+# 设置 Hugging Face 镜像加速
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
-import os
+
 import re
 import time
 import glob
 import torch
 from transformers import pipeline
+
+# ============================================================
+# 🛠️ 默认配置
+# ============================================================
+# 默认字幕扫描目录（已修改为你指定的路径）
+DEFAULT_SRT_DIR = r"E:\Pycharm-Projects\bilibili\MP4"
+# ============================================================
 
 # ============================================================
 # SRT 解析 / 生成工具
@@ -47,9 +55,9 @@ def build_srt(blocks):
 def select_srt_file():
     """扫描目录，列出 SRT 文件供选择"""
     print("\n📂 请输入 SRT 文件所在目录")
-    print(f"   默认: {os.getcwd()}")
+    print(f"   默认: {DEFAULT_SRT_DIR}")
     dir_input = input("请输入目录路径（直接回车使用默认）: ").strip()
-    target_dir = dir_input if dir_input else os.getcwd()
+    target_dir = dir_input if dir_input else DEFAULT_SRT_DIR
 
     # 去除可能带有的引号（比如拖拽文件夹进去）
     target_dir = target_dir.strip('"').strip("'")
@@ -143,14 +151,13 @@ def translate_existing_srt():
 
     # 4. 选择模型并加载
     model_map = {
-        'ja': 'shun89/opus-mt-ja-zh',  # 替换为这个社区维护的仓库
+        'ja': 'shun89/opus-mt-ja-zh',
         'en': 'Helsinki-NLP/opus-mt-en-zh',
     }
     model_name = model_map.get(source_lang)
 
     print(f"\n⏳ 正在加载本地模型: {model_name}")
     print("💡 首次使用会从 Hugging Face 下载，请耐心等待...")
-    print("   (国内网络如果卡住，请先在终端执行: $env:HF_ENDPOINT=\"https://hf-mirror.com\")")
 
     device = 0 if torch.cuda.is_available() else -1
     if device == 0:
@@ -203,7 +210,7 @@ def translate_existing_srt():
     cost_time = time.time() - start_time
     print("\n" + "=" * 60)
     print(f"🎉 翻译完成！耗时 {cost_time:.1f} 秒")
-    print(f"📄 输出文件: {os.path.basename(output_path)}")
+    print(f"📄 输出文件: os.path.basename(output_path)")
     print("=" * 60)
 
 
