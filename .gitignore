@@ -21,6 +21,8 @@ MP4/
 *.pem
 *.env
 *.secret
+www.bilibili.com_cookies.txt
+.env
 
 # Python 缓存
 __pycache__/

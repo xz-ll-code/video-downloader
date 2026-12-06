@@ -88,7 +88,8 @@ def preview_and_get_quality(video_url):
 
     preview_cmd = [
         'you-get',
-        '--cookies', 'www.bilibili.com_cookies.txt',
+        # 🌟 修改了这里的 Cookie 路径
+        '--cookies', r'E:\Pycharm-Projects\cookie\www.bilibili.com_cookies.txt',
         '--info',
         video_url
     ]
@@ -467,7 +468,8 @@ if __name__ == "__main__":
     # ============================================================
     command = [
         'you-get',
-        '--cookies', 'www.bilibili.com_cookies.txt',
+        # 🌟 修改了这里的 Cookie 路径
+        '--cookies', r'E:\Pycharm-Projects\cookie\www.bilibili.com_cookies.txt',
         '--no-caption',
         '--output-dir', output_dir,
     ]

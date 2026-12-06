@@ -5,6 +5,7 @@ markdown
 
 ---
 #  https://pypi.tuna.tsinghua.edu.cn/simple
+# babelscribe "E:\Pycharm-Projects\bilibili\MP4\【Mare】ASMR1 (1).mp4" -l ja -m large-v3
 bbb
 ccc
 aaa

@@ -9,6 +9,8 @@ import time
 # ============================================================
 # 下载失败时的最大重试次数
 MAX_RETRY_COUNT = 3
+
+
 # ============================================================
 
 
@@ -122,7 +124,12 @@ if __name__ == "__main__":
         'yt-dlp',
         '--output', f'{output_dir}/%(title)s_%(autonumber)s.%(ext)s',
         '--autonumber-size', '2',
-        '--user-agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        '--user-agent',
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+
+        # 🌟 新增这一行，使用绝对路径指定 Cookie
+        '--cookies', r'E:\Pycharm-Projects\cookie\www.bilibili.com_cookies.txt',
+
         video_url
     ]
 
