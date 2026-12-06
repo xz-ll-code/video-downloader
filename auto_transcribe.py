@@ -70,13 +70,18 @@ def get_language_choice():
     print("\n" + "=" * 60)
     print("🌐 请选择视频中的【原声语言】")
     print("=" * 60)
-    print("   1. ja   (日文) [默认]")
-    print("   2. en   (英文)")
-    print("   3. zh   (中文)")
-    print("   4. auto (自动检测，适用于其他语言)")
-    choice = input("\n请输入序号 (1-4，直接回车默认 1 日文): ").strip()
-    languages = {'1': 'ja', '2': 'en', '3': 'zh', '4': 'auto'}
-    return languages.get(choice, 'ja')
+    print("   1. zh   (中文)")
+    print("   2. ja   (日文)")
+    print("   3. en   (英文)")
+    print("   4. ko   (韩文)")
+    print("   5. auto (自动检测，适用于其他语言)")
+
+    # 🌟 提示语改为默认自动检测
+    choice = input("\n请输入序号 (1-5，直接回车默认自动检测): ").strip()
+    languages = {'1': 'zh', '2': 'ja', '3': 'en', '4': 'ko', '5': 'auto'}
+
+    # 🌟 如果直接回车或输入无效，返回 'auto'
+    return languages.get(choice, 'auto')
 
 
 def get_model_choice():
@@ -123,9 +128,10 @@ def main():
     # 构建基础命令
     command = ['babelscribe', target_video, '-l', language, '-m', model]
 
-    # 🌟 优化1：如果识别中文，强加简体提示词，防止繁体字
+    # 如果明确选了中文，强加简体提示词，防止繁体字
     if language == 'zh':
-        command.extend(['--prompt', '以下是普通话的句子，请全部使用简体中文输出。'])
+        command.extend(
+            ['--prompt', '以下是纯中文的ASMR音频转录。请只输出简体中文，绝对不要输出任何英文，也不要把中文翻译成英文。'])
 
     print("\n" + "=" * 60)
     print("🚀 开始转录...")
@@ -135,7 +141,6 @@ def main():
     print("=" * 60 + "\n")
 
     try:
-        # 🌟 优化2：不要捕获输出，直接让底层工具把内容打印到终端，能最大限度保留进度条
         subprocess.run(command, check=True, stdout=sys.stdout, stderr=sys.stderr)
 
         print("\n" + "=" * 60)
