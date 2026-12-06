@@ -302,29 +302,25 @@ def translate_text(text, translator, retries=3):
 
 
 def translate_srt(input_srt, output_srt, bilingual=False):
-    """读取 srt -> 逐条翻译 -> 写回 srt（保持时间戳）"""
-    if not HAS_TRANSLATOR:
-        print("\n❌ 未安装翻译依赖，请先执行：")
-        print("   pip install deep-translator")
-        return False
+    # ... (前面的读取文件代码不变) ...
 
-    with open(input_srt, 'r', encoding='utf-8') as f:
-        blocks = parse_srt(f.read())
-
-    if not blocks:
-        print("❌ 无法解析字幕文件，翻译中止")
-        return False
-
-    total = len(blocks)
     print("\n" + "=" * 60)
-    print(f"🌏 开始翻译字幕（共 {total} 条）...")
+    print(f"🌏 开始本地离线翻译（共 {total} 条）...")
     print("=" * 60)
 
-    translator = GoogleTranslator(source='auto', target='zh-CN')
+    # 加载日译中模型（英文可换成 Helsinki-NLP/opus-mt-en-zh）
+    translator = pipeline(
+        "translation",
+        model="Helsinki-NLP/opus-mt-ja-zh",
+        device=0  # 有 GPU 可设为 0，仅 CPU 则删除此行
+    )
 
     for i, b in enumerate(blocks, 1):
         original = b['text']
-        zh = translate_text(original, translator)
+        # 使用本地模型翻译
+        result = translator(original, max_length=512)
+        zh = result[0]['translation_text']
+
         if bilingual:
             b['text'] = f"{original}\n{zh}"
         else:
@@ -332,14 +328,6 @@ def translate_srt(input_srt, output_srt, bilingual=False):
 
         if i % 10 == 0 or i == total:
             print(f"   📝 翻译进度: {i}/{total}")
-        time.sleep(0.05)   # 轻微限速，避免被限流
-
-    with open(output_srt, 'w', encoding='utf-8') as f:
-        f.write(build_srt(blocks))
-
-    print(f"✅ 翻译完成: {output_srt}")
-    return True
-
 
 # ============================================================
 # 格式转换
